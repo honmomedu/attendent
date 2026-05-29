@@ -6,13 +6,15 @@
   <title>Attendance Check-In</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    body { font-family: sans-serif; max-width: 400px; margin: 80px auto; padding: 0 16px; }
-    input { width: 100%; padding: 8px; margin: 8px 0 16px; box-sizing: border-box; font-size: 1rem; }
+    body { font-family: sans-serif; max-width: 400px; margin: 80px auto; padding: 0 16px; text-align: center; }
+    img.logo { width: 120px; margin-bottom: 12px; }
+    input { width: 100%; padding: 8px; margin: 8px 0 16px; box-sizing: border-box; font-size: 1rem; text-align: left; }
     button { padding: 10px 24px; font-size: 1rem; cursor: pointer; }
     #message { margin-top: 16px; font-weight: bold; }
   </style>
 </head>
 <body>
+  <img src="rean-logo.png" alt="Logo" class="logo" />
   <h2>Attendance Check-In</h2>
   <label for="nameInput">Name</label>
   <input id="nameInput" type="text" placeholder="Enter your name" />
