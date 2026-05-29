@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Check-In</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { font-family: sans-serif; max-width: 400px; margin: 80px auto; padding: 0 16px; }
+    input { width: 100%; padding: 8px; margin: 8px 0 16px; box-sizing: border-box; font-size: 1rem; }
+    button { padding: 10px 24px; font-size: 1rem; cursor: pointer; }
+    #message { margin-top: 16px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Attendance Check-In</h2>
+  <label for="nameInput">Name</label>
+  <input id="nameInput" type="text" placeholder="Enter your name" />
+  <button onclick="checkIn()">Check In</button>
+  <div id="message"></div>
+
+  <script>
+    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+
+    const { createClient } = supabase;
+    const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function checkIn() {
+      const name = document.getElementById('nameInput').value.trim();
+      const msg = document.getElementById('message');
+
+      if (!name) {
+        msg.style.color = 'orange';
+        msg.textContent = 'Please enter a name.';
+        return;
+      }
+
+      const { error } = await client.from('attendance').insert({ name });
+
+      if (error) {
+        msg.style.color = 'red';
+        msg.textContent = 'Error: ' + error.message;
+      } else {
+        msg.style.color = 'green';
+        msg.textContent = `"${name}" checked in successfully!`;
+        document.getElementById('nameInput').value = '';
+      }
+    }
+  </script>
+</body>
+</html>
